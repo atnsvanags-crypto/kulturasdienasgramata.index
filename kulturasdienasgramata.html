@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Kultūras dienasgrāmata 2026</title>
+
+<style>
+
+/* ===== VISAS LAPAS DIZAINS ===== */
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4efe7;
+    color: #292323;
+}
+
+/* ===== GALVENE ===== */
+
+header {
+    background: #542d3b;
+    color: white;
+    text-align: center;
+    padding: 45px 15px;
+}
+
+header h1 {
+    margin: 0 0 12px;
+    font-size: 32px;
+}
+
+header p {
+    margin: 8px 0;
+}
+
+/* ===== GALVENAIS SATURS ===== */
+
+main {
+    max-width: 1100px;
+    margin: 35px auto;
+    padding: 0 18px;
+}
+
+h2 {
+    color: #542d3b;
+    margin-bottom: 25px;
+}
+
+/* ===== NOTIKUMU IZKĀRTOJUMS ===== */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 22px;
+}
+
+/* ===== NOTIKUMU KARTĪTES ===== */
+
+.card {
+    background: white;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px #0002;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 7px 18px #0003;
+}
+
+/* ===== ATTĒLI ===== */
+
+.card img {
+    display: block;
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}
+
+/* ===== KARTĪTES TEKSTS ===== */
+
+.card-content {
+    padding: 18px;
+}
+
+.card h3 {
+    color: #542d3b;
+    margin: 0 0 12px;
+    font-size: 19px;
+}
+
+.date {
+    color: #9b5360;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.description {
+    line-height: 1.5;
+    font-size: 15px;
+}
+
+/* ===== INFORMĀCIJAS SAITE ===== */
+
+.info-link {
+    display: inline-block;
+    background: #542d3b;
+    color: white;
+    text-decoration: none;
+    padding: 10px 16px;
+    border-radius: 7px;
+    margin-top: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    transition: background 0.2s;
+}
+
+.info-link:hover {
+    background: #8b5364;
+}
+
+/* ===== VĒRTĒJUMS ===== */
+
+.rating {
+    margin-top: 17px;
+    font-size: 15px;
+}
+
+/* ===== KĀJENE ===== */
+
+footer {
+    text-align: center;
+    background: #542d3b;
+    color: white;
+    padding: 22px;
+    margin-top: 40px;
+}
+
+/* ===== TELEFONU EKRĀNI ===== */
+
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 25px;
+    }
+
+    main {
+        margin-top: 25px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}
+a {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 10px 18px;
+    background-color: #542d3b;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+    transition: background-color 0.2s;
+}
+
+a:hover {
+    background-color: #754657;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ===== GALVENE ===== -->
+
+<header>
+
+    <h1>Mana kultūras dienasgrāmata.</h1>
+
+    <p>2026. gada nozīmīgākie kultūras un sporta notikumi</p>
+
+    <p>
+        <b>Autors:</b> Artūrs Vanags |
+        <b>Klase:</b> 10.E
+    </p>
+
+</header>
+
+
+<!-- ===== GALVENAIS SATURS ===== -->
+
+<main>
+
+    <h2>Notikumi 2026. gadā</h2>
+
+    <div class="grid" id="notikumi"></div>
+
+</main>
+
+
+<!-- ===== KĀJENE ===== -->
+
+<footer>
+
+    Informācija apkopota mācību projekta vajadzībām.
+
+</footer>
+
+
+<script>
+
+// ========================================
+// NOTIKUMU INFORMĀCIJA
+// ŠEIT VAR MAINĪT NOSAUKUMUS, DATUMUS,
+// APRAKSTUS, ATTĒLUS UN INFORMĀCIJAS SAITES.
+// ========================================
+
+const dati = [
+
+{
+nosaukums: "Ziemas olimpiskās spēles.",
+datums: "6.–22. februāris",
+vieta: "Milāna un Kortīna d’Ampeco, Itālija",
+apraksts: "Viens no lielākajiem pasaules sporta notikumiem. Tajā sportisti sacenšas dažādos ziemas sporta veidos.",
+attels: "foto1.jpg",
+saite: "https://milanocortina2026.coni.it/en/"
+},
+
+{
+nosaukums: "Ziemas paralimpiskās spēles.",
+datums: "6.–15. marts",
+vieta: "Itālija",
+apraksts: "Starptautiskas ziemas sporta sacensības sportistiem ar invaliditāti.",
+attels: "foto2.jpg",
+saite: "https://www.paralympic.org/milano-cortina-2026/about"
+},
+
+{
+nosaukums: "Eirovīzijas dziesmu konkurss.",
+datums: "12., 14. un 16. maijs",
+vieta: "Vīne, Austrija",
+apraksts: "70. Eirovīzijas dziesmu konkurss, kurā dažādu valstu pārstāvji sacenšas ar savām dziesmām.",
+attels: "foto3.jpg",
+saite: "https://www.eurovision.com/eurovision-song-contest/vienna-2026/"
+},
+
+{
+nosaukums: "Ceļojums uz Horvātiju.",
+datums: "5.-15. jūlijs",
+vieta: "Plitvices ezeru nacionālais parks, Horvātija.",
+apraksts: "Vasaras ceļojums kopā ar ģimeni un radiniekiem, braucot ar mašīnu pa Eiropu.",
+attels: "foto4.jpg",
+saite: "https://www.tripadvisor.com/Attraction_Review-g16671333-d554038-Reviews-Plitvice_Lakes_National_Park-Plitvicki_Ljeskovac_Lika_Senj_County.html"
+},
+
+{
+nosaukums: "Pasaules kauss futbolā.",
+datums: "11. jūnijs–19. jūlijs",
+vieta: "Kanāda, Meksika un ASV",
+apraksts: "Pasaules lielākais futbola turnīrs, kurā piedalījās 48 valstu izlases.",
+attels: "foto5.jpg",
+saite: "https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026"
+},
+
+{
+nosaukums: "Venēcijas mākslas biennāle.",
+datums: "9. maijs–22. novembris",
+vieta: "Venēcija, Itālija",
+apraksts: "Starptautiska laikmetīgās mākslas izstāde, kurā piedalās mākslinieki no daudzām pasaules valstīm.",
+attels: "foto6.jpg",
+saite: "https://www.labiennale.org/en/art/2026"
+},
+
+{
+nosaukums: "Rīgas 825. dzimšanas diena.",
+datums: "14.–16. augusts",
+vieta: "Rīga",
+apraksts: "Galvaspilsētas jubilejas svinības ar plašu pasākumu programmu, koncertiem un pilsētas svētku atmosfēru.",
+attels: "foto7.jpg",
+saite: "https://www.riga.lv/lv/jaunums/riga-sogad-svines-825-dzimsanas-dienu"
+},
+
+{
+nosaukums: "Latvijas uzvara u16 basketbola Eiropas čempionātā.",
+datums: "15. augusts",
+vieta: "Oradea, Rumānija",
+apraksts: "Viens no nozīmīgākajiem Latvijas sporta sasniegumiem 2026. gadā, kas raksta vēsturi nākamajām paaudzēm.",
+attels: "foto8.jpg",
+saite: "https://www.edfringe.com/"
+},
+
+{
+nosaukums: "Pilns Saules aptumsums.",
+datums: "12. augusts",
+vieta: "Islande, Grenlande un Spānijas ziemeļi",
+apraksts: "Mēness pilnībā aizsedz Sauli, uz īsu brīdi radot tumsu dienas laikā un atklājot Saules vainagu.",
+attels: "foto9.jpg",
+saite: "https://science.nasa.gov/eclipses/future-eclipses/total-solar-eclipse-on-august-12-2026/"
+},
+
+{
+nosaukums: "RIXC mākslas un zinātnes festivāls.",
+datums: "22.–23.oktobris",
+vieta: "Latvijas Nacionālajā bibliotēkā ",
+apraksts: "RIXC Mākslas un zinātnes festivāls 2026 atklāj klimata iztēli kā kultūras un zinātnes jomu, kurā sastopas māksla, tehnoloģijas un vides pētniecība.",
+attels: "foto10.jpg",
+saite: "https://rixc.org/lv/festival/"
+},
+
+{
+nosaukums: "Staro Rīga 2026.",
+datums: "15.–18. novembrī",
+vieta: "Rīga",
+apraksts: "Pilsētas ēkas un parki pārvēršas par milzīgu gaismas instalāciju un projekciju izstādi.",
+attels: "foto11.jpg",
+saite: "https://staroriga.lv/lv/sakums/"
+},
+
+{
+nosaukums: "Rīgas Angļu ģimnāzijas Ziemas balle “EUPHORIA”.",
+datums: "11. decembris",
+vieta: "Rīgas Angļu ģimnāzija",
+apraksts: "Vakars bija daudz ar labām emocijām, dejām, Silent Disco, dažādi, lieliskiem DJ un, protams, fantastisko grupu Tumsa.",
+attels: "foto12.jpg",
+saite: "https://www.instagram.com/p/Dg45JqECExf/"
+}
+
+];
+
+
+// ========================================
+// AUTOMĀTISKA KARTĪŠU IZVEIDOŠANA
+// ŠO DAĻU PARASTI NAV NEPIECIEŠAMS MAINĪT.
+// ========================================
+
+document.getElementById("notikumi").innerHTML = dati.map(notikums => {
+    return `
+        <div class="card">
+            <img src="${notikums.attels}" alt="${notikums.nosaukums}">
+
+            <h2>${notikums.nosaukums}</h2>
+
+            <p><b>Datums:</b> ${notikums.datums}</p>
+            <p><b>Vieta:</b> ${notikums.vieta}</p>
+            <p>${notikums.apraksts}</p>
+
+            <a href="${notikums.saite}" target="_blank">Uzzināt vairāk</a>
+
+            <div class="rating">
+                <b>Mans vērtējums:</b>
+                <div class="stars">
+                    <span class="star" data-value="1">☆</span>
+                    <span class="star" data-value="2">☆</span>
+                    <span class="star" data-value="3">☆</span>
+                    <span class="star" data-value="4">☆</span>
+                    <span class="star" data-value="5">☆</span>
+                </div>
+            </div>
+        </div>
+    `;
+}).join("");
+
+// Vērtējumu saglabāšana
+document.querySelectorAll(".card").forEach((card, index) => {
+    const stars = card.querySelectorAll(".star");
+    const savedRating = localStorage.getItem("rating_" + index);
+
+    function showRating(rating) {
+        stars.forEach(star => {
+            const value = Number(star.dataset.value);
+
+            star.classList.toggle("active", value <= rating);
+            star.textContent = value <= rating ? "★" : "☆";
+        });
+    }
+
+    // Atjauno iepriekš saglabāto vērtējumu
+    if (savedRating !== null) {
+        showRating(Number(savedRating));
+    }
+
+    // Ļauj izvēlēties jaunu vērtējumu
+    stars.forEach(star => {
+        star.addEventListener("click", () => {
+            const rating = Number(star.dataset.value);
+
+            localStorage.setItem("rating_" + index, rating);
+            showRating(rating);
+        });
+    });
+});
+
+</script>
+
+</body>
+</html>
